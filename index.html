@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: whitesmoke;
+            font-family: sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .project{
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project__title{
+            color: darkslategray;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .project__subtitle{
+            color: gray;
+            margin-bottom: 5px;
+        }
+
+        .project__slider{
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .project__slide{
+            min-width: 33.33%;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .project__img{
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px lightslategray;
+        }
+
+        .project__nav{
+            position: absolute;
+            top: 55%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .project__nav-btn{
+            background-color: white;
+            border: 1px solid lightgrey;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.4s;
+        }
+
+        .project__nav-btn:hover{
+            background-color: whitesmoke;
+            box-shadow: 0 0 10px silver;
+        }
+
+        .project__pagination{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project__dot{
+            width: 10px;
+            height: 10px;
+            background-color: lightgray;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .project__dot.active{
+            background-color: darkslategray;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .project__slide{
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="project">
+        <h2 class="project__title">Our Project</h2>
+        <p class="project__subtitle">Take a look at some of our recent work.</p>
+
+        <div style="position: relative; overflow: hidden;">
+            <div class="project__slider" id="slider">
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>1-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>2-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>3-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>4-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>5-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>6-PROJECT</h3></div>
+                <div class="project__slide"><img src="https://s3-ap-south-1.amazonaws.com/static.awfis.com/wp-content/uploads/2017/07/07184649/ProjectManagement.jpg" alt="" class="project__img"><h3>7-PROJECT</h3></div>
+            </div>
+
+            <div class="project__nav">
+                <button class="project__nav-btn" onclick="moveSlide(-1)">❮</button>
+                <button class="project__nav-btn" onclick="moveSlide(1)">❯</button>
+            </div>
+        </div>
+
+        <ul class="project__pagination">
+            <li class="project__dot active" onclick="currentSlide(0)"></li>
+            <li class="project__dot" onclick="currentSlide(1)"></li>
+            <li class="project__dot" onclick="currentSlide(2)"></li>
+            <li class="project__dot" onclick="currentSlide(3)"></li>
+        </ul>
+    </section>
+
+    <script>
+        let index = 0;
+        const slider = document.getElementById('slider');
+        const dots = document.querySelectorAll('.project__dot');
+
+        function updateSlider() {
+            const width = document.querySelector('.project__slide').clientWidth;
+            slider.style.transform = `translateX(${-index * width}px)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        function moveSlide(step) {
+            index += step;
+            if (index < 0) index = dots.length - 1;
+            if (index >= dots.length) index = 0;
+            updateSlider();
+        }
+
+        function currentSlide(n) {
+            index = n;
+            updateSlider();
+        }
+    </script>
+</body>
+</html>
